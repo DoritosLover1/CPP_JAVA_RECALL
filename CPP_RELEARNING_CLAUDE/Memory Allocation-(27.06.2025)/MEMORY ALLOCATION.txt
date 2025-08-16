@@ -1,0 +1,248 @@
+# Memory Management: C++ vs Java Karşılaştırmalı Rehber
+
+## Temel Farklar
+
+**C++**: Manuel bellek yönetimi + akıllı pointer'lar
+**Java**: Otomatik bellek yönetimi (Garbage Collection)
+
+## C++ Memory Management
+
+### 1. Manuel Bellek Yönetimi
+```cpp
+// Geleneksel yöntem (tehlikeli!)
+int* ptr = new int(42);
+delete ptr; // Manuel silme gerekli
+ptr = nullptr; // Dangling pointer önlemek için
+
+// Array için
+int* arr = new int[100];
+delete[] arr; // Array silme
+```
+
+### 2. Smart Pointers (Modern C++11+)
+
+#### unique_ptr - Tekil Sahiplik
+```cpp
+#include <memory>
+
+std::unique_ptr<int> ptr = std::make_unique<int>(42);
+// Otomatik temizlenir, kopyalanamaz
+// std::unique_ptr<int> ptr2 = ptr; // HATA!
+std::unique_ptr<int> ptr2 = std::move(ptr); // Sahiplik transferi
+```
+
+#### shared_ptr - Paylaşımlı Sahiplik
+```cpp
+std::shared_ptr<int> ptr1 = std::make_shared<int>(42);
+std::shared_ptr<int> ptr2 = ptr1; // Referans sayısı: 2
+
+std::cout << ptr1.use_count(); // 2
+// ptr1 ve ptr2 scope dışına çıkınca otomatik temizlenir
+```
+
+#### weak_ptr - Döngüsel Referans Önleme
+```cpp
+class Node {
+public:
+    std::shared_ptr<Node> next;
+    std::weak_ptr<Node> parent; // Döngüsel referansı önler
+};
+```
+
+### 3. RAII (Resource Acquisition Is Initialization)
+```cpp
+class FileHandler {
+private:
+    FILE* file;
+public:
+    FileHandler(const char* filename) : file(fopen(filename, "r")) {}
+    ~FileHandler() { if(file) fclose(file); } // Otomatik temizlik
+};
+```
+
+## Java Memory Management
+
+### 1. Garbage Collection
+```java
+// Java'da manuel delete yok
+String str = new String("Hello");
+str = null; // GC için uygun hale gelir
+
+// Büyük objeler
+List<String> list = new ArrayList<>();
+// list = null; yapınca GC devreye girer
+```
+
+### 2. GC Türleri
+
+#### Serial GC
+- Tek thread'li
+- Küçük uygulamalar için
+
+#### Parallel GC (Default)
+- Çoklu thread
+- Throughput odaklı
+
+#### G1GC
+- Düşük latency
+- Büyük heap'ler için
+
+### 3. Memory Leak Önleme
+```java
+// Listener leak örneği
+public class LeakExample {
+    private List<String> cache = new ArrayList<>();
+    
+    public void addListener(ActionListener listener) {
+        // Listener'ı remove etmeyi unutmak leak'e neden olur
+        button.addActionListener(listener);
+    }
+    
+    // Doğru kullanım
+    public void cleanup() {
+        cache.clear(); // Referansları temizle
+        cache = null;
+    }
+}
+```
+
+## Karşılaştırmalı Örnekler
+
+### Örnek 1: Dinamik Array Yönetimi
+
+**C++ (Smart Pointers)**:
+```cpp
+class DynamicArray {
+private:
+    std::unique_ptr<int[]> data;
+    size_t size;
+    
+public:
+    DynamicArray(size_t s) : size(s), data(std::make_unique<int[]>(s)) {}
+    
+    int& operator[](size_t index) { return data[index]; }
+    size_t getSize() const { return size; }
+    
+    // Destructor otomatik çağrılır, memory temizlenir
+};
+```
+
+**Java**:
+```java
+public class DynamicArray {
+    private int[] data;
+    
+    public DynamicArray(int size) {
+        this.data = new int[size];
+    }
+    
+    public int get(int index) { return data[index]; }
+    public void set(int index, int value) { data[index] = value; }
+    
+    // GC otomatik temizler, explicit cleanup gerekmez
+}
+```
+
+### Örnek 2: Resource Management
+
+**C++ (RAII Pattern)**:
+```cpp
+class DatabaseConnection {
+private:
+    std::unique_ptr<Connection> conn;
+    
+public:
+    DatabaseConnection(const std::string& url) {
+        conn = std::make_unique<Connection>(url);
+    }
+    
+    void execute(const std::string& query) {
+        conn->execute(query);
+    }
+    
+    // Destructor'da otomatik connection close
+    ~DatabaseConnection() {
+        if(conn) conn->close();
+    }
+};
+
+// Kullanım
+{
+    DatabaseConnection db("localhost:5432");
+    db.execute("SELECT * FROM users");
+} // Scope bitince otomatik temizlik
+```
+
+**Java (try-with-resources)**:
+```java
+public class DatabaseConnection implements AutoCloseable {
+    private Connection conn;
+    
+    public DatabaseConnection(String url) throws SQLException {
+        this.conn = DriverManager.getConnection(url);
+    }
+    
+    public void execute(String query) throws SQLException {
+        conn.prepareStatement(query).execute();
+    }
+    
+    @Override
+    public void close() throws SQLException {
+        if(conn != null) conn.close();
+    }
+}
+
+// Kullanım
+try (DatabaseConnection db = new DatabaseConnection("localhost:5432")) {
+    db.execute("SELECT * FROM users");
+} // Otomatik close() çağrılır
+```
+
+## Performans Karşılaştırması
+
+| Özellik | C++ | Java |
+|---------|-----|------|
+| **Kontrol** | Tam kontrol | Sınırlı kontrol |
+| **Hız** | Çok hızlı | GC pause'ları var |
+| **Güvenlik** | Memory leak riski | Güvenli |
+| **Karmaşıklık** | Yüksek | Düşük |
+
+## Best Practices
+
+### C++
+```cpp
+// ✅ DOĞRU
+auto ptr = std::make_unique<MyClass>();
+auto shared = std::make_shared<MyClass>();
+
+// ❌ YANLIŞ
+MyClass* raw = new MyClass(); // Manuel delete gerekir
+```
+
+### Java
+```cpp
+// ✅ DOĞRU
+try (FileInputStream fis = new FileInputStream("file.txt")) {
+    // file operations
+}
+
+// ❌ YANLIŞ - Resource leak
+FileInputStream fis = new FileInputStream("file.txt");
+// close() çağrılmamış
+```
+
+## Özet
+
+**C++ Memory Management**:
+- Manuel kontrol ama büyük sorumluluk
+- Smart pointer'lar modern C++'ın kalbi
+- RAII pattern ile güvenli resource yönetimi
+- Sıfır overhead, maksimum performans
+
+**Java Memory Management**:
+- Otomatik ve güvenli
+- GC pause'ları performansı etkileyebilir
+- try-with-resources ile resource management
+- Developer'ı memory management'tan kurtarır
+
+Hangi konuya geçmek istiyorsun? STL vs Collections Framework mı yoksa başka bir konu mu?

@@ -1,0 +1,5 @@
+﻿  StudentManager.cpp
+D:\CPP-JAVA KİŞİSEL GELİŞİM\CPP_RELEARNING_CLAUDE\Memory Allocation-(27.06.2025)\MemoryAllocationReview\ConsoleApplication1\StudentManager.cpp(30,1): warning C4715: 'StudentManager::findStudent': tüm denetim yolları değer döndürmez
+  ConsoleApplication1.vcxproj -> D:\CPP-JAVA KİŞİSEL GELİŞİM\CPP_RELEARNING_CLAUDE\Memory Allocation-(27.06.2025)\MemoryAllocationReview\ConsoleApplication1\x64\Debug\ConsoleApplication1.exe
+  'pwsh.exe' is not recognized as an internal or external command,
+  operable program or batch file.

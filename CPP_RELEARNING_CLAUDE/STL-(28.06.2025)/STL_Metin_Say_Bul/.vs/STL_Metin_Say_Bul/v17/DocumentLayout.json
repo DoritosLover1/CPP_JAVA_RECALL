@@ -1,0 +1,37 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\CPP-JAVA K\u0130\u015E\u0130SEL GEL\u0130\u015E\u0130M\\CPP_RELEARNING_CLAUDE\\STL-(28.06.2025)\\STL_Metin_Say_Bul\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{FA5DFD46-B635-4E31-AD03-26ED03F7D45B}|STL_Metin_Say_Bul.vcxproj|D:\\CPP-JAVA K\u0130\u015E\u0130SEL GEL\u0130\u015E\u0130M\\CPP_RELEARNING_CLAUDE\\STL-(28.06.2025)\\STL_Metin_Say_Bul\\STL_Metin_Say_Bul.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{FA5DFD46-B635-4E31-AD03-26ED03F7D45B}|STL_Metin_Say_Bul.vcxproj|solutionrelative:STL_Metin_Say_Bul.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "STL_Metin_Say_Bul.cpp",
+              "DocumentMoniker": "D:\\CPP-JAVA K\u0130\u015E\u0130SEL GEL\u0130\u015E\u0130M\\CPP_RELEARNING_CLAUDE\\STL-(28.06.2025)\\STL_Metin_Say_Bul\\STL_Metin_Say_Bul.cpp",
+              "RelativeDocumentMoniker": "STL_Metin_Say_Bul.cpp",
+              "ToolTip": "D:\\CPP-JAVA K\u0130\u015E\u0130SEL GEL\u0130\u015E\u0130M\\CPP_RELEARNING_CLAUDE\\STL-(28.06.2025)\\STL_Metin_Say_Bul\\STL_Metin_Say_Bul.cpp",
+              "RelativeToolTip": "STL_Metin_Say_Bul.cpp",
+              "ViewState": "AgIAABUAAAAAAAAAAAAAACIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2025-06-28T14:08:50.845Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

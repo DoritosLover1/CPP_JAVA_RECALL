@@ -1,0 +1,60 @@
+Harika! Bu konuları pekiştirmek için size mükemmel bir proje öneriyorum: **Kütüphane Yönetim Sistemi**
+
+Bu proje tüm öğrendiğiniz kavramları doğal bir şekilde kullanmanızı sağlayacak:
+
+## Proje Özeti
+Bir kütüphane için kitap, üye ve ödünç alma işlemlerini yöneten sistem.
+
+## Nasıl Tüm Konularınızı Kullanacak:
+
+**1. Polymorphism & Virtual Functions:**
+- `Item` base class'ı (kitap, dergi, DVD için)
+- `Book`, `Magazine`, `DVD` derived classes
+- Virtual `getInfo()`, `calculateFee()` fonksiyonları
+- Pure virtual `Item` base class
+
+**2. Memory Management:**
+- `unique_ptr<Item>` ile kitap sahipliği
+- `shared_ptr<Member>` ile üye referansları
+- `weak_ptr` ile circular reference'ları önleme
+- RAII ile dosya işlemleri
+
+**3. STL Kullanımı:**
+- `std::vector<unique_ptr<Item>>` kitap koleksiyonu
+- `std::map<int, shared_ptr<Member>>` üye ID mapping
+- `std::set<int>` ödünç alınan kitap ID'leri
+- `std::find_if`, `std::sort` ile arama/sıralama
+
+**4. Modern C++ Features:**
+- `auto` ile iterator'lar
+- Range-based for loops ile koleksiyon gezinme
+- Lambda expressions ile custom sorting
+- `nullptr` kontrolları
+- Move semantics ile performans
+
+**5. OOP Advanced:**
+- Copy constructor ile deep copy
+- Operator overloading (`<<`, `==`)
+- Friend functions ile stream operations
+
+## Önerilen Sınıf Yapısı:
+```cpp
+// Base classes
+class Item (pure virtual) ++
+class Person (base for Member) ++
+
+// Derived classes  
+class Book : public Item ++
+class Member : public Person ++
+class Library (main management class) ++
+```
+
+## Temel Özellikler:
+- Kitap ekleme/çıkarma ++
+- Üye kayıt/silme ++
+- Ödünç alma/iade ++
+- Arama ve filtreleme 
+- Dosyaya kaydetme/yükleme ++
+- Gecikme cezası hesaplama 
+
+Bu proje hem pratik hem de tüm öğrendiğiniz konuları doğal olarak kullanmanızı sağlayacak. Başlamak ister misiniz? Hangi kısmından başlayacağınız konusunda yardım edebilirim.

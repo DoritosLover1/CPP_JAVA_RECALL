@@ -1,0 +1,287 @@
+import java.util.*;
+import java.util.function.Predicate;
+
+// 1. Generic Interface - Type Parameters
+interface DataProcessor<T> {
+    void add(T item);
+    List<T> getAll();
+    Optional<T> findFirst(Predicate<T> condition);
+    void process();
+}
+
+// 2. Generic Class with Type Parameters
+class GenericDataStore<T> implements DataProcessor<T> {
+    private List<T> items;
+    private String storeName;
+    
+    public GenericDataStore(String storeName) {
+        this.storeName = storeName;
+        this.items = new ArrayList<>();
+    }
+    
+    @Override
+    public void add(T item) {
+        items.add(item);
+        System.out.println("Added to " + storeName + ": " + item);
+    }
+    
+    @Override
+    public List<T> getAll() {
+        return new ArrayList<>(items); // Type safety - returns List<T>
+    }
+    
+    @Override
+    public Optional<T> findFirst(Predicate<T> condition) {
+        return items.stream().filter(condition).findFirst();
+    }
+    
+    @Override
+    public void process() {
+        System.out.println("\n=== Processing " + storeName + " ===");
+        items.forEach(System.out::println);
+    }
+    
+    // Generic Method - farklı tip döndürebilir
+    public <U> List<U> transform(Function<T, U> mapper) {
+        return items.stream()
+                   .map(mapper)
+                   .collect(Collectors.toList());
+    }
+    
+    // Bounded Type Parameter - T must extend Comparable
+    public <U extends Comparable<U>> List<U> getSortedTransformed(Function<T, U> mapper) {
+        return items.stream()
+                   .map(mapper)
+                   .sorted()
+                   .collect(Collectors.toList());
+    }
+}
+
+// 3. Generic Utility Class with Static Methods
+class DataUtils {
+    
+    // Generic static method - herhangi bir tip ile çalışır
+    public static <T> void printCollection(Collection<T> collection, String title) {
+        System.out.println("\n=== " + title + " ===");
+        collection.forEach(item -> System.out.println("- " + item));
+    }
+    
+    // Bounded wildcard - ? extends Number (upper bound)
+    public static double calculateSum(List<? extends Number> numbers) {
+        return numbers.stream()
+                     .mapToDouble(Number::doubleValue)
+                     .sum();
+    }
+    
+    // Bounded wildcard - ? super Integer (lower bound)
+    public static void addNumbers(List<? super Integer> list) {
+        list.add(1);
+        list.add(2);
+        list.add(3);
+    }
+    
+    // Unbounded wildcard - ? 
+    public static void printSize(List<?> list) {
+        System.out.println("Collection size: " + list.size());
+    }
+    
+    // Generic method with multiple type parameters
+    public static <T, U> Map<T, U> createMap(T[] keys, U[] values) {
+        Map<T, U> map = new HashMap<>();
+        for (int i = 0; i < Math.min(keys.length, values.length); i++) {
+            map.put(keys[i], values[i]);
+        }
+        return map;
+    }
+}
+
+// Sample data classes
+class Product {
+    private String name;
+    private double price;
+    private String category;
+    
+    public Product(String name, double price, String category) {
+        this.name = name;
+        this.price = price;
+        this.category = category;
+    }
+    
+    // Getters
+    public String getName() { return name; }
+    public double getPrice() { return price; }
+    public String getCategory() { return category; }
+    
+    @Override
+    public String toString() {
+        return String.format("%s ($%.2f) - %s", name, price, category);
+    }
+}
+
+class Student {
+    private String name;
+    private int age;
+    private double gpa;
+    
+    public Student(String name, int age, double gpa) {
+        this.name = name;
+        this.age = age;
+        this.gpa = gpa;
+    }
+    
+    // Getters
+    public String getName() { return name; }
+    public int getAge() { return age; }
+    public double getGpa() { return gpa; }
+    
+    @Override
+    public String toString() {
+        return String.format("%s (Age: %d, GPA: %.2f)", name, age, gpa);
+    }
+}
+
+// 4. Generic Class with Bounded Type Parameters
+class NumberProcessor<T extends Number> {
+    private List<T> numbers;
+    
+    public NumberProcessor() {
+        this.numbers = new ArrayList<>();
+    }
+    
+    public void add(T number) {
+        numbers.add(number);
+    }
+    
+    public double getAverage() {
+        return numbers.stream()
+                     .mapToDouble(Number::doubleValue)
+                     .average()
+                     .orElse(0.0);
+    }
+    
+    public T getMax() {
+        return numbers.stream()
+                     .max((a, b) -> Double.compare(a.doubleValue(), b.doubleValue()))
+                     .orElse(null);
+    }
+}
+
+// Main class demonstrating all concepts
+public class GenericDemo {
+    public static void main(String[] args) {
+        System.out.println("=== JAVA GENERICS DEMO ===\n");
+        
+        // 1. Generic Classes with Type Parameters
+        GenericDataStore<Product> productStore = new GenericDataStore<>("Product Store");
+        GenericDataStore<Student> studentStore = new GenericDataStore<>("Student Store");
+        
+        // Adding data - Type Safety in action
+        productStore.add(new Product("Laptop", 999.99, "Electronics"));
+        productStore.add(new Product("Book", 29.99, "Education"));
+        productStore.add(new Product("Coffee", 4.99, "Food"));
+        
+        studentStore.add(new Student("Alice", 20, 3.8));
+        studentStore.add(new Student("Bob", 22, 3.2));
+        studentStore.add(new Student("Charlie", 19, 3.9));
+        
+        // 2. Generic Methods
+        System.out.println("\n=== Generic Method Examples ===");
+        
+        // Transform products to their names
+        List<String> productNames = productStore.transform(Product::getName);
+        DataUtils.printCollection(productNames, "Product Names");
+        
+        // Transform students to their ages (with sorting)
+        List<Integer> studentAges = studentStore.getSortedTransformed(Student::getAge);
+        DataUtils.printCollection(studentAges, "Sorted Student Ages");
+        
+        // 3. Wildcards Examples
+        System.out.println("\n=== Wildcard Examples ===");
+        
+        // Upper bound wildcard (? extends Number)
+        List<Integer> integers = Arrays.asList(1, 2, 3, 4, 5);
+        List<Double> doubles = Arrays.asList(1.1, 2.2, 3.3);
+        
+        System.out.println("Sum of integers: " + DataUtils.calculateSum(integers));
+        System.out.println("Sum of doubles: " + DataUtils.calculateSum(doubles));
+        
+        // Lower bound wildcard (? super Integer)
+        List<Number> numbers = new ArrayList<>();
+        DataUtils.addNumbers(numbers);
+        DataUtils.printCollection(numbers, "Numbers after adding integers");
+        
+        // Unbounded wildcard (?)
+        DataUtils.printSize(productStore.getAll());
+        DataUtils.printSize(studentStore.getAll());
+        
+        // 4. Generic Method with Multiple Type Parameters
+        String[] keys = {"name", "age", "grade"};
+        Object[] values = {"John", 25, "A"};
+        Map<String, Object> studentMap = DataUtils.createMap(keys, values);
+        System.out.println("\nGenerated map: " + studentMap);
+        
+        // 5. Bounded Type Parameters
+        System.out.println("\n=== Bounded Type Parameters ===");
+        NumberProcessor<Integer> intProcessor = new NumberProcessor<>();
+        NumberProcessor<Double> doubleProcessor = new NumberProcessor<>();
+        
+        intProcessor.add(10);
+        intProcessor.add(20);
+        intProcessor.add(30);
+        
+        doubleProcessor.add(1.5);
+        doubleProcessor.add(2.5);
+        doubleProcessor.add(3.5);
+        
+        System.out.println("Integer average: " + intProcessor.getAverage());
+        System.out.println("Integer max: " + intProcessor.getMax());
+        System.out.println("Double average: " + doubleProcessor.getAverage());
+        System.out.println("Double max: " + doubleProcessor.getMax());
+        
+        // 6. Finding with Predicates (Type Safety)
+        System.out.println("\n=== Finding with Predicates ===");
+        Optional<Product> expensiveProduct = productStore.findFirst(p -> p.getPrice() > 100);
+        Optional<Student> topStudent = studentStore.findFirst(s -> s.getGpa() > 3.5);
+        
+        expensiveProduct.ifPresent(p -> System.out.println("Expensive product: " + p));
+        topStudent.ifPresent(s -> System.out.println("Top student: " + s));
+        
+        // 7. Processing all data
+        productStore.process();
+        studentStore.process();
+        
+        // 8. Type Safety Benefits Demo
+        demonstrateTypeSafety();
+    }
+    
+    private static void demonstrateTypeSafety() {
+        System.out.println("\n=== Type Safety Benefits ===");
+        
+        // Without generics (old way) - runtime error risk
+        List rawList = new ArrayList();
+        rawList.add("String");
+        rawList.add(123);
+        // String s = (String) rawList.get(1); // ClassCastException at runtime!
+        
+        // With generics - compile-time safety
+        List<String> stringList = new ArrayList<>();
+        stringList.add("String");
+        // stringList.add(123); // Compile-time error!
+        String s = stringList.get(0); // No casting needed, type safe
+        
+        System.out.println("Type safe string: " + s);
+        System.out.println("Generics prevent runtime ClassCastException!");
+    }
+}
+
+// Missing import
+import java.util.function.Function;
+import java.util.stream.Collectors;
+
+
+
+Projeyi Geliştirmek İçin:
+Yeni generic class'lar ekleyin (Cache, Repository)
+Complex bounded types deneyin (<T extends Comparable<T> & Serializable>)
+Generic exceptions oluşturun
+Covariance/Contravariance örnekleri ekleyin

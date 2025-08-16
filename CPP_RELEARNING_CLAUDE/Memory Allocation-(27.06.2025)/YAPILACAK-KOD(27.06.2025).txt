@@ -1,0 +1,45 @@
+Tabii! Memory Management konusunda pratik yapman için bir örnek vereyim. Sen kendi çözümünü yaz, sonra ben inceleyip düzelteyim.
+
+## 📝 Kodlama Görevi: Student Management System
+
+Hem C++ hem Java'da aşağıdaki sistemi kodla:
+
+### Gereksinimler:
+
+++1. **Student sınıfı** oluştur:
+   - `name` (string), `id` (int), `grades` (list/vector) özellikleri
+   - Constructor, getter/setter metodları
+   - Ortalama hesaplayan `calculateAverage()` metodu
+
+++2. **StudentManager sınıfı** oluştur:
+   - Öğrencileri saklayan bir koleksiyon
+   - `addStudent()` - öğrenci ekleme
+   - `removeStudent(int id)` - öğrenci silme
+   - `findStudent(int id)` - öğrenci bulma
+   - `printAllStudents()` - tüm öğrencileri yazdırma
+
+++3. **Memory Management** odağı:
+   - **C++**: Smart pointer'lar kullan (unique_ptr veya shared_ptr)
+   - **Java**: Proper resource management (garbage collection'a uygun)
+
+### Test Senaryosu:
+```
+1. 3 öğrenci ekle
+2. Bir öğrencinin notlarını güncelle
+3. Bir öğrenciyi sil
+4. Kalan öğrencileri listele
+5. Bellek temizliği (C++'da önemli)
+```
+
+---
+
+**Önce C++ versiyonunu yaz**, sonra **Java versiyonunu** yaz. Her ikisini de main fonksiyonu ile test et.
+
+Ben özellikle şunlara bakacağım:
+- ✅ Smart pointer kullanımı (C++)
+- ✅ Memory leak riski var mı?
+- ✅ Exception handling
+- ✅ Resource management
+- ✅ Code organization
+
+Hazır olduğunda kodunu paylaş, detaylı feedback vereyim! 🚀

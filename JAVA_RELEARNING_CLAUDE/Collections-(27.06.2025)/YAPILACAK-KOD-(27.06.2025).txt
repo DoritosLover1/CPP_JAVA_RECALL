@@ -1,0 +1,102 @@
+Tabii! Collections Framework konusunda pratik yapman için bir örnek vereyim.
+
+## 📝 Kodlama Görevi: Library Management System
+
+### Gereksinimler:
+
+**1. Book sınıfı oluştur:**
+```java
+// Book class özellikleri:
+- title (String)
+- author (String) 
+- isbn (String)
+- year (int)
+- isAvailable (boolean)
+```
+
+**2. LibraryManager sınıfı oluştur ve şu koleksiyonları kullan:**
+- **ArrayList**: Tüm kitapları sırayla saklamak için
+- **HashSet**: Benzersiz ISBN kontrolü için
+- **HashMap**: ISBN -> Book mapping (hızlı erişim)
+- **TreeMap**: Yılına göre sıralı kitap listesi
+
+**3. Şu metodları implement et:**
+```java
+// Kitap ekleme
+++public boolean addBook(Book book)
+
+// ISBN ile kitap bulma
+++public Book findBookByISBN(String isbn)
+
+// Yazar adına göre kitapları bulma (ArrayList'ten)
+++public List<Book> findBooksByAuthor(String author)
+
+// Belirli yıl aralığındaki kitapları getirme (TreeMap'ten)
+++public List<Book> getBooksByYearRange(int startYear, int endYear)
+
+// Kitap ödünç verme
+public boolean borrowBook(String isbn)
+
+// Kitap iade etme  
+public boolean returnBook(String isbn)
+
+// Tüm kitapları yazdırma (Iterator kullan)
+++public void printAllBooks()
+
+// Mevcut kitapları yazdırma (Enhanced for loop)
+public void printAvailableBooks()
+```
+
+**4. Test senaryosu main'de:**
+```java
+public static void main(String[] args) {
+    LibraryManager library = new LibraryManager();
+    
+    // 5 kitap ekle
+    library.addBook(new Book("1984", "George Orwell", "978-0-452-28423-4", 1949, true));
+    library.addBook(new Book("To Kill a Mockingbird", "Harper Lee", "978-0-06-112008-4", 1960, true));
+    // ... 3 kitap daha ekle
+    
+    // Aynı ISBN ile kitap eklemeyi dene (başarısız olmalı)
+    
+    // Yazar adına göre ara
+    
+    // Yıl aralığına göre ara (1950-1970)
+    
+    // Kitap ödünç ver
+    
+    // Mevcut kitapları listele
+    
+    // Kitap iade et
+}
+```
+
+---
+
+## 🎯 Özellikle Dikkat Etmeni İstediğim Noktalar:
+
+**Collections kullanımı:**
+- HashSet ile duplicate ISBN kontrolü
+- HashMap ile O(1) erişim
+- TreeMap ile yıl bazlı sıralama
+- ArrayList ile sequential operations
+
+**Iteration:**
+- Iterator ile güvenli silme
+- Enhanced for loop ile clean code
+
+**Error handling:**
+- Null kontrolü
+- Empty collection kontrolü
+- Duplicate handling
+
+---
+
+Kodunu yazdığında ben şunları kontrol edeceğim:
+- ✅ Doğru collection seçimi
+- ✅ Iterator vs Enhanced for loop kullanımı
+- ✅ Memory efficient operations
+- ✅ Edge case handling
+- ✅ Code organization
+
+Hazır olduğunda kodunu paylaş, detaylı feedback vereyim! 📚🚀

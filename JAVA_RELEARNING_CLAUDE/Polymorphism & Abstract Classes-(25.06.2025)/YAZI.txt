@@ -1,0 +1,247 @@
+Harika soru! Java'da **sealed**, **non-sealed** ve **final** access modifierları inheritance kontrolü için kullanılır.
+
+## Final
+
+**Eski ve temel modifier:**
+```java
+// Final class - hiç extend edilemez
+public final class String {
+    // String class'ı final, kimse extend edemez
+}
+
+// Final method - override edilemez
+public class Animal {
+    public final void breathe() {
+        System.out.println("Breathing...");
+    }
+}
+
+class Dog extends Animal {
+    // ERROR! breathe() method'u override edemezsin
+    // public void breathe() { } // Compile error!
+}
+```
+
+## Sealed Classes (Java 17+)
+
+**Modern ve güçlü inheritance kontrolü:**
+
+```java
+// Sealed class - sadece belirtilen class'lar extend edebilir
+public sealed class Shape 
+    permits Circle, Rectangle, Triangle {
+    
+    public abstract double getArea();
+}
+
+// Bu 3 class Shape'i extend edebilir
+public final class Circle extends Shape {
+    private double radius;
+    
+    public Circle(double radius) {
+        this.radius = radius;
+    }
+    
+    @Override
+    public double getArea() {
+        return Math.PI * radius * radius;
+    }
+}
+
+public final class Rectangle extends Shape {
+    private double width, height;
+    
+    public Rectangle(double width, double height) {
+        this.width = width;
+        this.height = height;
+    }
+    
+    @Override
+    public double getArea() {
+        return width * height;
+    }
+}
+
+// Non-sealed - devam eden inheritance'a izin verir
+public non-sealed class Triangle extends Shape {
+    private double base, height;
+    
+    public Triangle(double base, double height) {
+        this.base = base;
+        this.height = height;
+    }
+    
+    @Override
+    public double getArea() {
+        return 0.5 * base * height;
+    }
+}
+
+// Triangle non-sealed olduğu için extend edilebilir
+public class RightTriangle extends Triangle {
+    public RightTriangle(double side1, double side2) {
+        super(side1, side2);
+    }
+    
+    public boolean isRightAngled() {
+        return true;
+    }
+}
+
+// ERROR! Shape sadece Circle, Rectangle, Triangle'a izin verir
+// public class Pentagon extends Shape { } // Compile error!
+```
+
+## Non-sealed
+
+**Sealed hierarchy'de inheritance zincirini devam ettirmek için:**
+
+```java
+public sealed class Vehicle 
+    permits Car, Truck, Motorcycle {
+}
+
+// Final - inheritance durur
+public final class Motorcycle extends Vehicle {
+    // Kimse Motorcycle'ı extend edemez
+}
+
+// Non-sealed - inheritance devam eder
+public non-sealed class Car extends Vehicle {
+    // Car extend edilebilir
+}
+
+// Sealed - kontrollü inheritance devam eder
+public sealed class Truck extends Vehicle 
+    permits PickupTruck, DeliveryTruck {
+}
+
+// Car non-sealed olduğu için extend edilebilir
+public class SportsCar extends Car {
+    // Bu OK!
+}
+
+public class Sedan extends Car {
+    // Bu da OK!
+}
+
+// Truck sealed, sadece izin verilenler extend edebilir
+public final class PickupTruck extends Truck {
+}
+
+public final class DeliveryTruck extends Truck {
+}
+```
+
+## Pratik Örnek: Çalışan Sistemi
+
+```java
+// Sealed employee hierarchy
+public sealed class Employee 
+    permits FullTimeEmployee, PartTimeEmployee, ContractEmployee {
+    
+    protected String name;
+    protected int id;
+    
+    public Employee(String name, int id) {
+        this.name = name;
+        this.id = id;
+    }
+    
+    public abstract double calculateSalary();
+    
+    public void printInfo() {
+        System.out.println("Employee: " + name + " (ID: " + id + ")");
+    }
+}
+
+// Final - inheritance durur
+public final class FullTimeEmployee extends Employee {
+    private double monthlySalary;
+    
+    public FullTimeEmployee(String name, int id, double salary) {
+        super(name, id);
+        this.monthlySalary = salary;
+    }
+    
+    @Override
+    public double calculateSalary() {
+        return monthlySalary;
+    }
+}
+
+// Final - inheritance durur  
+public final class PartTimeEmployee extends Employee {
+    private double hourlyRate;
+    private int hoursWorked;
+    
+    public PartTimeEmployee(String name, int id, double rate, int hours) {
+        super(name, id);
+        this.hourlyRate = rate;
+        this.hoursWorked = hours;
+    }
+    
+    @Override
+    public double calculateSalary() {
+        return hourlyRate * hoursWorked;
+    }
+}
+
+// Non-sealed - inheritance devam edebilir
+public non-sealed class ContractEmployee extends Employee {
+    protected double projectRate;
+    protected int projectsCompleted;
+    
+    public ContractEmployee(String name, int id, double rate, int projects) {
+        super(name, id);
+        this.projectRate = rate;
+        this.projectsCompleted = projects;
+    }
+    
+    @Override
+    public double calculateSalary() {
+        return projectRate * projectsCompleted;
+    }
+}
+
+// ContractEmployee non-sealed olduğu için extend edilebilir
+public class FreelancerEmployee extends ContractEmployee {
+    private double bonusPerProject;
+    
+    public FreelancerEmployee(String name, int id, double rate, int projects, double bonus) {
+        super(name, id, rate, projects);
+        this.bonusPerProject = bonus;
+    }
+    
+    @Override
+    public double calculateSalary() {
+        return super.calculateSalary() + (bonusPerProject * projectsCompleted);
+    }
+}
+```
+
+## Özet Karşılaştırma
+
+| Keyword | Inheritance | Kimler Kullanabilir |
+|---------|-------------|-------------------|
+| **final** | Tamamen durur | Hiç kimse |
+| **sealed** | Sadece izin verilenlere | permits listesindekiler |
+| **non-sealed** | Serbestçe devam eder | Herkes |
+
+## Ne Zaman Hangisini Kullan?
+
+**Final:** 
+- Güvenlik kritik (String, Integer gibi)
+- API'nı korumak istiyorsan
+
+**Sealed:**
+- Kontrollü hierarchy istiyorsan
+- Pattern matching için (switch expressions)
+- Domain modeling için
+
+**Non-sealed:**
+- Sealed hierarchy'de esneklik istiyorsan
+
+**Şimdi polymorphism örneğinde hangisini kullanmak istiyorsun?** 🤔
+
+Employee sisteminde sealed kullanıp sadece belirlediğin çalışan türlerine izin verebiliriz!

@@ -1,0 +1,67 @@
+﻿  Book.cpp
+  ConsoleApplication1.cpp
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.43.34808\include\xutility(492,85): warning C4244: 'bağımsız değişken': '_Ty' - 'const int' dönüşümü; veri kaybı olabilir
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.43.34808\include\xutility(492,85): warning C4244:         with
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.43.34808\include\xutility(492,85): warning C4244:         [
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.43.34808\include\xutility(492,85): warning C4244:             _Ty=__int64
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.43.34808\include\xutility(492,85): warning C4244:         ]
+  ('ConsoleApplication1.cpp' kaynak dosyası derleniyor)
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.43.34808\include\xutility(492,85):
+      şablon örneği oluşturma bağlamı (önce en eski olan)
+          D:\CPP-JAVA KİŞİSEL GELİŞİM\CPP_RELEARNING_CLAUDE\Project\ConsoleApplication1\ConsoleApplication1.cpp(11,27):
+          derlenen şablon işlevi 'std::shared_ptr<Book> std::make_shared<Book,int,const char(&)[22],const char(&)[8],const char(&)[11],const char(&)[22],__int64>(int &&,const char (&)[22],const char (&)[8],const char (&)[11],const char (&)[22],__int64 &&)' örneği oluşturma başvurusuna bakın
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.43.34808\include\memory(2903,46):
+          derlenen şablon işlevi 'std::_Ref_count_obj2<Book>::_Ref_count_obj2<_Ty,const char(&)[22],const char(&)[8],const char(&)[11],const char(&)[22],__int64>(_Ty &&,const char (&)[22],const char (&)[8],const char (&)[11],const char (&)[22],__int64 &&)' örneği oluşturma başvurusuna bakın
+          with
+          [
+              _Ty=int
+          ]
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.43.34808\include\memory(2092,18):
+          derlenen şablon işlevi 'void std::_Construct_in_place<_Ty,int,const char(&)[22],const char(&)[8],const char(&)[11],const char(&)[22],__int64>(_Ty &,int &&,const char (&)[22],const char (&)[8],const char (&)[11],const char (&)[22],__int64 &&) noexcept(false)' örneği oluşturma başvurusuna bakın
+          with
+          [
+              _Ty=Book
+          ]
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.43.34808\include\xutility(502,14):
+          derlenen şablon işlevi '_Ty *std::construct_at<_Ty,int,const char(&)[22],const char(&)[8],const char(&)[11],const char(&)[22],__int64>(_Ty *const ,int &&,const char (&)[22],const char (&)[8],const char (&)[11],const char (&)[22],__int64 &&) noexcept(<expr>)' örneği oluşturma başvurusuna bakın
+          with
+          [
+              _Ty=Book
+          ]
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.43.34808\include\xutility(506,82): warning C4244: 'bağımsız değişken': '_Ty' - 'const int' dönüşümü; veri kaybı olabilir
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.43.34808\include\xutility(506,82): warning C4244:         with
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.43.34808\include\xutility(506,82): warning C4244:         [
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.43.34808\include\xutility(506,82): warning C4244:             _Ty=__int64
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.43.34808\include\xutility(506,82): warning C4244:         ]
+  ('ConsoleApplication1.cpp' kaynak dosyası derleniyor)
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.43.34808\include\xutility(493,90): warning C4244: 'bağımsız değişken': '_Ty' - 'const int' dönüşümü; veri kaybı olabilir
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.43.34808\include\xutility(493,90): warning C4244:         with
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.43.34808\include\xutility(493,90): warning C4244:         [
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.43.34808\include\xutility(493,90): warning C4244:             _Ty=__int64
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.43.34808\include\xutility(493,90): warning C4244:         ]
+  ('ConsoleApplication1.cpp' kaynak dosyası derleniyor)
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.43.34808\include\xutility(493,90):
+      şablon örneği oluşturma bağlamı (önce en eski olan)
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.43.34808\include\memory(2092,18):
+          derlenen şablon işlevi 'void std::_Construct_in_place<_Ty,int,const char(&)[22],const char(&)[8],const char(&)[11],const char(&)[22],__int64>(_Ty &,int &&,const char (&)[22],const char (&)[8],const char (&)[11],const char (&)[22],__int64 &&) noexcept(false)' örneği oluşturma başvurusuna bakın
+          with
+          [
+              _Ty=Book
+          ]
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.43.34808\include\xutility(502,14):
+          derlenen şablon işlevi '_Ty *std::construct_at<_Ty,int,const char(&)[22],const char(&)[8],const char(&)[11],const char(&)[22],__int64>(_Ty *const ,int &&,const char (&)[22],const char (&)[8],const char (&)[11],const char (&)[22],__int64 &&) noexcept(false)' örneği oluşturma başvurusuna bakın
+          with
+          [
+              _Ty=Book
+          ]
+  
+  Item.cpp
+  Library.cpp
+  Member.cpp
+  Person.cpp
+  Kod Üretiliyor...
+  ConsoleApplication1.vcxproj -> D:\CPP-JAVA KİŞİSEL GELİŞİM\CPP_RELEARNING_CLAUDE\Project\ConsoleApplication1\x64\Debug\ConsoleApplication1.exe
+  'pwsh.exe' is not recognized as an internal or external command,
+  operable program or batch file.

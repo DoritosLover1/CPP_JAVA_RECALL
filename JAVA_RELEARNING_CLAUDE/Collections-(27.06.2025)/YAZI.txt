@@ -1,0 +1,368 @@
+# Java Collections Framework Rehberi
+
+## Collections Framework Nedir?
+
+Java'da veri yapılarını (data structures) standart bir şekilde kullanmamızı sağlayan framework. C++'daki STL'in Java karşılığı.
+
+```java
+import java.util.*;
+```
+
+## 1. List Interface - Sıralı Koleksiyonlar
+
+### ArrayList - Dinamik Array
+```java
+List<String> arrayList = new ArrayList<>();
+
+// Ekleme
+arrayList.add("Java");
+arrayList.add("Python");
+arrayList.add(1, "C++"); // Index 1'e ekle
+
+// Erişim - O(1)
+String first = arrayList.get(0);
+
+// Güncelleme
+arrayList.set(0, "JavaScript");
+
+// Silme
+arrayList.remove(0);        // Index ile
+arrayList.remove("Python"); // Object ile
+
+System.out.println(arrayList.size()); // Boyut
+```
+
+**ArrayList Özellikleri:**
+- ✅ Hızlı erişim O(1)
+- ✅ Dinamik boyut
+- ❌ Ortaya ekleme/silme yavaş O(n)
+
+### LinkedList - Çift Bağlı Liste
+```java
+LinkedList<Integer> linkedList = new LinkedList<>();
+
+// Başa/sona ekleme - O(1)
+linkedList.addFirst(10);
+linkedList.addLast(20);
+linkedList.add(15); // Sona ekler
+
+// Baştan/sondan alma
+int first = linkedList.getFirst();
+int last = linkedList.getLast();
+
+// Baştan/sondan silme - O(1)
+linkedList.removeFirst();
+linkedList.removeLast();
+
+// Queue gibi kullanım
+linkedList.offer(30);  // Sona ekle
+int head = linkedList.poll(); // Baştan al ve sil
+```
+
+**LinkedList Özellikleri:**
+- ✅ Başa/sona ekleme hızlı O(1)
+- ✅ Queue/Deque olarak kullanılabilir
+- ❌ Erişim yavaş O(n)
+
+### ArrayList vs LinkedList Karşılaştırması
+```java
+// Performance test örneği
+List<Integer> arrayList = new ArrayList<>();
+List<Integer> linkedList = new LinkedList<>();
+
+// ArrayList: Sona ekleme hızlı
+for(int i = 0; i < 100000; i++) {
+    arrayList.add(i);  // O(1) amortized
+}
+
+// LinkedList: Başa ekleme hızlı
+for(int i = 0; i < 100000; i++) {
+    linkedList.add(0, i);  // O(1) vs ArrayList'in O(n)
+}
+
+// ArrayList: Index erişim hızlı
+int value = arrayList.get(50000);  // O(1)
+
+// LinkedList: Index erişim yavaş
+int value2 = linkedList.get(50000); // O(n)
+```
+
+## 2. Set Interface - Tekil Elemanlar
+
+### HashSet - Hash Tablosu
+```java
+Set<String> hashSet = new HashSet<>();
+
+// Ekleme
+hashSet.add("Java");
+hashSet.add("Python");
+hashSet.add("Java");  // Duplicate - eklenmez
+
+// Kontrol
+boolean contains = hashSet.contains("Java"); // true
+
+// Silme
+hashSet.remove("Python");
+
+// Boyut
+int size = hashSet.size(); // 1
+
+// Tüm elemanları yazdır
+for(String lang : hashSet) {
+    System.out.println(lang); // Sıra garanti değil!
+}
+```
+
+**HashSet Özellikleri:**
+- ✅ Çok hızlı ekleme/silme/arama O(1)
+- ✅ Duplicate yok
+- ❌ Sıra garanti yok
+
+### TreeSet - Sıralı Set
+```java
+Set<Integer> treeSet = new TreeSet<>();
+
+treeSet.add(30);
+treeSet.add(10);
+treeSet.add(20);
+treeSet.add(10); // Duplicate - eklenmez
+
+// Otomatik sıralı çıktı
+for(int num : treeSet) {
+    System.out.println(num); // 10, 20, 30
+}
+
+// TreeSet özel metodları
+TreeSet<Integer> tree = new TreeSet<>();
+tree.addAll(Arrays.asList(5, 2, 8, 1, 9));
+
+int first = tree.first();      // 1
+int last = tree.last();        // 9
+int higher = tree.higher(5);   // 8 (5'ten büyük ilk eleman)
+int lower = tree.lower(5);     // 2 (5'ten küçük son eleman)
+```
+
+**TreeSet Özellikleri:**
+- ✅ Otomatik sıralama
+- ✅ Duplicate yok
+- ❌ Daha yavaş O(log n)
+
+### LinkedHashSet - Ekleme Sırası Koruyan Set
+```java
+Set<String> linkedHashSet = new LinkedHashSet<>();
+
+linkedHashSet.add("First");
+linkedHashSet.add("Second");
+linkedHashSet.add("Third");
+
+// Ekleme sırasında yazdırır
+for(String item : linkedHashSet) {
+    System.out.println(item); // First, Second, Third
+}
+```
+
+## 3. Map Interface - Key-Value Çiftleri
+
+### HashMap - Hash Tablosu Map
+```java
+Map<String, Integer> hashMap = new HashMap<>();
+
+// Ekleme
+hashMap.put("Java", 25);
+hashMap.put("Python", 30);
+hashMap.put("C++", 35);
+
+// Erişim
+Integer javaAge = hashMap.get("Java"); // 25
+Integer rustAge = hashMap.get("Rust"); // null
+
+// Güvenli erişim
+Integer defaultAge = hashMap.getOrDefault("Rust", 0); // 0
+
+// Kontrol
+boolean hasJava = hashMap.containsKey("Java");
+boolean hasAge30 = hashMap.containsValue(30);
+
+// Güncelleme
+hashMap.put("Java", 26); // Üzerine yazar
+
+// Silme
+hashMap.remove("C++");
+```
+
+### TreeMap - Sıralı Map
+```java
+Map<String, String> treeMap = new TreeMap<>();
+
+treeMap.put("C", "Dennis Ritchie");
+treeMap.put("A", "Grace Hopper");
+treeMap.put("B", "James Gosling");
+
+// Key'lere göre sıralı çıktı
+for(Map.Entry<String, String> entry : treeMap.entrySet()) {
+    System.out.println(entry.getKey() + ": " + entry.getValue());
+}
+// A: Grace Hopper
+// B: James Gosling  
+// C: Dennis Ritchie
+```
+
+### LinkedHashMap - Ekleme Sırası Koruyan Map
+```java
+Map<String, Integer> linkedHashMap = new LinkedHashMap<>();
+
+linkedHashMap.put("First", 1);
+linkedHashMap.put("Second", 2);
+linkedHashMap.put("Third", 3);
+
+// Ekleme sırasında yazdırır
+linkedHashMap.forEach((k, v) -> System.out.println(k + ": " + v));
+```
+
+## 4. Iterator - Koleksiyon Gezinme
+
+### Basic Iterator
+```java
+List<String> list = Arrays.asList("A", "B", "C", "D");
+
+// Iterator ile gezinme
+Iterator<String> iterator = list.iterator();
+while(iterator.hasNext()) {
+    String item = iterator.next();
+    System.out.println(item);
+    
+    // Güvenli silme
+    if(item.equals("B")) {
+        iterator.remove(); // ConcurrentModificationException yok
+    }
+}
+```
+
+### ListIterator - İki Yönlü Iterator
+```java
+List<Integer> numbers = new ArrayList<>(Arrays.asList(1, 2, 3, 4, 5));
+
+ListIterator<Integer> listIterator = numbers.listIterator();
+
+// İleri gezinme
+while(listIterator.hasNext()) {
+    int num = listIterator.next();
+    if(num % 2 == 0) {
+        listIterator.set(num * 10); // Güncelleme
+    }
+}
+
+// Geri gezinme
+while(listIterator.hasPrevious()) {
+    System.out.println(listIterator.previous());
+}
+```
+
+## 5. Enhanced For Loop (For-Each)
+
+### Basic For-Each
+```java
+List<String> languages = Arrays.asList("Java", "Python", "JavaScript");
+
+// Enhanced for loop
+for(String lang : languages) {
+    System.out.println(lang);
+}
+
+// Geleneksel for loop
+for(int i = 0; i < languages.size(); i++) {
+    System.out.println(languages.get(i));
+}
+```
+
+### Map ile For-Each
+```java
+Map<String, Integer> scores = new HashMap<>();
+scores.put("Alice", 95);
+scores.put("Bob", 87);
+scores.put("Charlie", 92);
+
+// Key'ler üzerinde
+for(String name : scores.keySet()) {
+    System.out.println(name + ": " + scores.get(name));
+}
+
+// Value'lar üzerinde  
+for(Integer score : scores.values()) {
+    System.out.println("Score: " + score);
+}
+
+// Entry'ler üzerinde (en efficient)
+for(Map.Entry<String, Integer> entry : scores.entrySet()) {
+    System.out.println(entry.getKey() + ": " + entry.getValue());
+}
+```
+
+## 6. Pratik Örnek - Student Management
+```java
+import java.util.*;
+
+public class StudentManager {
+    // List: Sıralı öğrenci listesi
+    private List<Student> students = new ArrayList<>();
+    
+    // Set: Benzersiz student ID'ler
+    private Set<Integer> usedIds = new HashSet<>();
+    
+    // Map: ID -> Student mapping (hızlı erişim)
+    private Map<Integer, Student> studentMap = new HashMap<>();
+    
+    public void addStudent(Student student) {
+        if(!usedIds.contains(student.getId())) {
+            students.add(student);
+            usedIds.add(student.getId());
+            studentMap.put(student.getId(), student);
+        }
+    }
+    
+    public Student findStudent(int id) {
+        return studentMap.get(id); // O(1) erişim
+    }
+    
+    public void printAllStudents() {
+        for(Student student : students) { // Enhanced for loop
+            System.out.println(student);
+        }
+    }
+    
+    public void removeStudent(int id) {
+        Student student = studentMap.get(id);
+        if(student != null) {
+            students.remove(student);
+            usedIds.remove(id);
+            studentMap.remove(id);
+        }
+    }
+    
+    // Iterator ile güvenli silme
+    public void removeFailingStudents(double minGrade) {
+        Iterator<Student> iterator = students.iterator();
+        while(iterator.hasNext()) {
+            Student student = iterator.next();
+            if(student.getAverage() < minGrade) {
+                iterator.remove();
+                usedIds.remove(student.getId());
+                studentMap.remove(student.getId());
+            }
+        }
+    }
+}
+```
+
+## Özet Tablo
+
+| Collection | Duplicate | Sıralı | Hızlı Erişim | Use Case |
+|------------|-----------|---------|--------------|----------|
+| **ArrayList** | ✅ | ✅ | ✅ | Çok erişim, az ekleme/silme |
+| **LinkedList** | ✅ | ✅ | ❌ | Çok ekleme/silme, az erişim |
+| **HashSet** | ❌ | ❌ | ✅ | Hızlı uniqueness kontrolü |
+| **TreeSet** | ❌ | ✅ | ❌ | Sıralı unique elemanlar |
+| **HashMap** | ❌ key | ❌ | ✅ | Hızlı key-value mapping |
+| **TreeMap** | ❌ key | ✅ key | ❌ | Sıralı key-value mapping |
+
+Bu konuyu kavradın mı? Pratik soru istersen verebilirim! 🚀

@@ -1,0 +1,111 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\CPP-JAVA K\u0130\u015E\u0130SEL GEL\u0130\u015E\u0130M\\CPP_RELEARNING_CLAUDE\\Memory Allocation-(27.06.2025)\\MemoryAllocationReview\\ConsoleApplication1\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{F7307E53-0CC5-4762-AC4D-94CAD793314F}|ConsoleApplication1.vcxproj|D:\\CPP-JAVA K\u0130\u015E\u0130SEL GEL\u0130\u015E\u0130M\\CPP_RELEARNING_CLAUDE\\Memory Allocation-(27.06.2025)\\MemoryAllocationReview\\ConsoleApplication1\\StudentManager.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{F7307E53-0CC5-4762-AC4D-94CAD793314F}|ConsoleApplication1.vcxproj|solutionrelative:StudentManager.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F7307E53-0CC5-4762-AC4D-94CAD793314F}|ConsoleApplication1.vcxproj|D:\\CPP-JAVA K\u0130\u015E\u0130SEL GEL\u0130\u015E\u0130M\\CPP_RELEARNING_CLAUDE\\Memory Allocation-(27.06.2025)\\MemoryAllocationReview\\ConsoleApplication1\\ConsoleApplication1.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{F7307E53-0CC5-4762-AC4D-94CAD793314F}|ConsoleApplication1.vcxproj|solutionrelative:ConsoleApplication1.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F7307E53-0CC5-4762-AC4D-94CAD793314F}|ConsoleApplication1.vcxproj|D:\\CPP-JAVA K\u0130\u015E\u0130SEL GEL\u0130\u015E\u0130M\\CPP_RELEARNING_CLAUDE\\Memory Allocation-(27.06.2025)\\MemoryAllocationReview\\ConsoleApplication1\\StudentManager.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{F7307E53-0CC5-4762-AC4D-94CAD793314F}|ConsoleApplication1.vcxproj|solutionrelative:StudentManager.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F7307E53-0CC5-4762-AC4D-94CAD793314F}|ConsoleApplication1.vcxproj|D:\\CPP-JAVA K\u0130\u015E\u0130SEL GEL\u0130\u015E\u0130M\\CPP_RELEARNING_CLAUDE\\Memory Allocation-(27.06.2025)\\MemoryAllocationReview\\ConsoleApplication1\\Student.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{F7307E53-0CC5-4762-AC4D-94CAD793314F}|ConsoleApplication1.vcxproj|solutionrelative:Student.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F7307E53-0CC5-4762-AC4D-94CAD793314F}|ConsoleApplication1.vcxproj|D:\\CPP-JAVA K\u0130\u015E\u0130SEL GEL\u0130\u015E\u0130M\\CPP_RELEARNING_CLAUDE\\Memory Allocation-(27.06.2025)\\MemoryAllocationReview\\ConsoleApplication1\\Student.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{F7307E53-0CC5-4762-AC4D-94CAD793314F}|ConsoleApplication1.vcxproj|solutionrelative:Student.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 196,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "StudentManager.cpp",
+              "DocumentMoniker": "D:\\CPP-JAVA K\u0130\u015E\u0130SEL GEL\u0130\u015E\u0130M\\CPP_RELEARNING_CLAUDE\\Memory Allocation-(27.06.2025)\\MemoryAllocationReview\\ConsoleApplication1\\StudentManager.cpp",
+              "RelativeDocumentMoniker": "StudentManager.cpp",
+              "ToolTip": "D:\\CPP-JAVA K\u0130\u015E\u0130SEL GEL\u0130\u015E\u0130M\\CPP_RELEARNING_CLAUDE\\Memory Allocation-(27.06.2025)\\MemoryAllocationReview\\ConsoleApplication1\\StudentManager.cpp",
+              "RelativeToolTip": "StudentManager.cpp",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACoAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2025-06-27T12:09:51.2Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Student.cpp",
+              "DocumentMoniker": "D:\\CPP-JAVA K\u0130\u015E\u0130SEL GEL\u0130\u015E\u0130M\\CPP_RELEARNING_CLAUDE\\Memory Allocation-(27.06.2025)\\MemoryAllocationReview\\ConsoleApplication1\\Student.cpp",
+              "RelativeDocumentMoniker": "Student.cpp",
+              "ToolTip": "D:\\CPP-JAVA K\u0130\u015E\u0130SEL GEL\u0130\u015E\u0130M\\CPP_RELEARNING_CLAUDE\\Memory Allocation-(27.06.2025)\\MemoryAllocationReview\\ConsoleApplication1\\Student.cpp",
+              "RelativeToolTip": "Student.cpp",
+              "ViewState": "AgIAABMAAAAAAAAAAAAswCEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2025-06-27T11:41:31.376Z",
+              "EditorCaption": ""
+            }
+          ]
+        },
+        {
+          "DockedWidth": 204,
+          "SelectedChildIndex": 2,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "StudentManager.h",
+              "DocumentMoniker": "D:\\CPP-JAVA K\u0130\u015E\u0130SEL GEL\u0130\u015E\u0130M\\CPP_RELEARNING_CLAUDE\\Memory Allocation-(27.06.2025)\\MemoryAllocationReview\\ConsoleApplication1\\StudentManager.h",
+              "RelativeDocumentMoniker": "StudentManager.h",
+              "ToolTip": "D:\\CPP-JAVA K\u0130\u015E\u0130SEL GEL\u0130\u015E\u0130M\\CPP_RELEARNING_CLAUDE\\Memory Allocation-(27.06.2025)\\MemoryAllocationReview\\ConsoleApplication1\\StudentManager.h",
+              "RelativeToolTip": "StudentManager.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAA6AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2025-06-27T12:06:42.906Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Student.h",
+              "DocumentMoniker": "D:\\CPP-JAVA K\u0130\u015E\u0130SEL GEL\u0130\u015E\u0130M\\CPP_RELEARNING_CLAUDE\\Memory Allocation-(27.06.2025)\\MemoryAllocationReview\\ConsoleApplication1\\Student.h",
+              "RelativeDocumentMoniker": "Student.h",
+              "ToolTip": "D:\\CPP-JAVA K\u0130\u015E\u0130SEL GEL\u0130\u015E\u0130M\\CPP_RELEARNING_CLAUDE\\Memory Allocation-(27.06.2025)\\MemoryAllocationReview\\ConsoleApplication1\\Student.h",
+              "RelativeToolTip": "Student.h",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAmwBgAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2025-06-27T11:40:54.504Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "ConsoleApplication1.cpp",
+              "DocumentMoniker": "D:\\CPP-JAVA K\u0130\u015E\u0130SEL GEL\u0130\u015E\u0130M\\CPP_RELEARNING_CLAUDE\\Memory Allocation-(27.06.2025)\\MemoryAllocationReview\\ConsoleApplication1\\ConsoleApplication1.cpp",
+              "RelativeDocumentMoniker": "ConsoleApplication1.cpp",
+              "ToolTip": "D:\\CPP-JAVA K\u0130\u015E\u0130SEL GEL\u0130\u015E\u0130M\\CPP_RELEARNING_CLAUDE\\Memory Allocation-(27.06.2025)\\MemoryAllocationReview\\ConsoleApplication1\\ConsoleApplication1.cpp",
+              "RelativeToolTip": "ConsoleApplication1.cpp",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2025-06-27T11:40:01.541Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

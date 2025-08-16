@@ -1,0 +1,6 @@
+Bir metin dosyasındaki kelimeleri say ve sırala:
+- map<string, int> kullan
+- Her kelimenin kaç kez geçtiğini say
+- Kelimeleri alfabetik sırala
+- En çok geçen 3 kelimeyi göster
+- set kullanarak benzersiz kelimeleri de listele

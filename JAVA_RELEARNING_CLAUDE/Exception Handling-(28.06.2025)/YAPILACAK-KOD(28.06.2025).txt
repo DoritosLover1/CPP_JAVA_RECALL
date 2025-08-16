@@ -1,0 +1,7 @@
+Dosya okuma/yazma sistemi:
+- try-with-resources kullan
+- FileNotFoundException handle et
+- IOException handle et
+- Custom exception: InvalidFileFormatException
+- Dosya boşsa özel mesaj ver
+- Log sistemi ekle (hangi hatalar ne zaman oluştu)
